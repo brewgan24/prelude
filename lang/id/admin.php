@@ -10,6 +10,7 @@ return [
         'categories' => 'Kategori',
         'menu_items' => 'Item Menu',
         'dietary_badges' => 'Label Diet',
+        'activity_logs' => 'Log Aktivitas',
     ],
 
     'models' => [
@@ -19,6 +20,8 @@ return [
         'menu_items' => 'Item Menu',
         'dietary_badge' => 'Label Diet',
         'dietary_badges' => 'Label Diet',
+        'activity_log' => 'Aktivitas',
+        'activity_logs' => 'Log Aktivitas',
     ],
 
     'types' => [
@@ -135,6 +138,19 @@ return [
         'code' => 'Kode Singkat',
         'code_placeholder' => 'mis. V, VG, DF',
         'color' => 'Warna Label',
+    ],
+
+    'activity' => [
+        'time' => 'Waktu',
+        'user' => 'Pengguna',
+        'action' => 'Aksi',
+        'model' => 'Jenis Data',
+        'details' => 'Detail',
+        'actions' => [
+            'created' => 'Dibuat',
+            'updated' => 'Diubah',
+            'deleted' => 'Dihapus',
+        ],
     ],
 
     'widgets' => [

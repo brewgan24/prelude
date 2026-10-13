@@ -41,6 +41,7 @@ export default function menuBook(config) {
             this.activeItem = item;
             this.is3DMode = false;
             this.modalOpen = true;
+            if (item.id) this.$wire.recordView(item.id).catch(() => {});
         },
         closeModal() {
             this.modalOpen = false;

@@ -19,22 +19,7 @@ class Show extends Component
 
         $this->menuItem = $menuItem->load(['category', 'dietaryBadges']);
 
-        $this->trackView();
-    }
-
-    /**
-     * Increment views counter with anti-spam (30min session).
-     */
-    protected function trackView(): void
-    {
-        $sessionKey = 'menu_item_viewed_'.$this->menuItem->id;
-        $lastViewed = session($sessionKey);
-
-        if (! $lastViewed || now()->diffInMinutes($lastViewed) >= 30) {
-            // Quiet: a customer view is not an admin "update" (no activity log, no cache flush).
-            $this->menuItem->incrementQuietly('views');
-            session()->put($sessionKey, now()->toIso8601String());
-        }
+        $this->menuItem->recordView();
     }
 
     /**

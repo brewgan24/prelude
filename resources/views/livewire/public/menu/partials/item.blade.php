@@ -20,6 +20,7 @@
 
 <div class="cursor-pointer group menu-item {{ $item->is_available ? '' : 'is-soldout' }}"
      @click="openModal({
+         id: {{ $item->id }},
          name: @js($item->localized_name),
          price: @js($priceDisplay),
          prices: @js($prices),

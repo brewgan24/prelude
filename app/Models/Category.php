@@ -46,6 +46,16 @@ class Category extends Model
                 $category->price_addons = $addons ?: null;
             }
         });
+
+        // Keep the items' type in sync when the category moves between food and drink.
+        static::updated(function (Category $category) {
+            if ($category->wasChanged('type')) {
+                MenuItem::withTrashed()
+                    ->where('category_id', $category->id)
+                    ->toBase()
+                    ->update(['type' => $category->type]);
+            }
+        });
     }
 
     /**

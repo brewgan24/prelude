@@ -12,7 +12,7 @@
             <div style="display: flex; justify-content: space-between; align-items: flex-end;">
                 <div>
                     <span style="font-size: 2.25rem; font-weight: 700; color: #16a34a; line-height: 1; display: block;">
-                        {{ $available ?? 16 }}
+                        {{ $available ?? 0 }}
                     </span>
                     <span style="font-size: 0.875rem; font-weight: 500; color: #9ca3af; display: block; margin-top: 0.25rem;">
                         {{ __('admin.widgets.available') }}
@@ -20,7 +20,7 @@
                 </div>
                 <div style="text-align: right;">
                     <span style="font-size: 1.5rem; font-weight: 700; color: #dc2626; line-height: 1; display: block;">
-                        {{ $soldOut ?? 2 }}
+                        {{ $soldOut ?? 0 }}
                     </span>
                     <span style="font-size: 0.875rem; font-weight: 500; color: #9ca3af; display: block; margin-top: 0.25rem;">
                         {{ __('admin.widgets.sold_out') }}
@@ -31,7 +31,7 @@
             <!-- Progress Bar Background -->
             <div style="width: 100%; background-color: #374151; border-radius: 9999px; height: 0.75rem; margin-top: 0.25rem; overflow: hidden;">
                 <!-- Progress Bar Hijau (Dinamis) -->
-                <div style="height: 100%; background-color: #16a34a; border-radius: 9999px; width: {{ $percentage ?? 89 }}%; transition: width 1s ease-out;"></div>
+                <div style="height: 100%; background-color: #16a34a; border-radius: 9999px; width: {{ $percentage ?? 0 }}%; transition: width 1s ease-out;"></div>
             </div>
             
             <!-- Keterangan Persentase -->

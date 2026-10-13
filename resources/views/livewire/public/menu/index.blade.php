@@ -295,9 +295,10 @@
     @endforeach
 
     {{-- ================= MODAL DETAIL ================= --}}
+    {{-- fixed (bukan absolute): selalu menutup seluruh layar, termasuk logo & tombol bahasa --}}
     <div x-show="modalOpen"
          style="display: none;"
-         class="absolute inset-0 z-40 flex items-end lg:items-center justify-center">
+         class="fixed inset-0 z-[70] flex items-end lg:items-center justify-center">
 
         <div x-show="modalOpen"
              x-transition.opacity
@@ -312,7 +313,7 @@
              x-transition:leave-start="translate-y-0 lg:opacity-100"
              x-transition:leave-end="translate-y-full lg:translate-y-8 lg:opacity-0"
              :class="activeItem.surface === 'gold' ? 'surface-gold' : 'surface-dark'"
-             class="w-full max-h-[85%] lg:max-h-[85vh] md:max-w-xl lg:max-w-4xl flex flex-col relative mx-1 mb-[-5px] lg:mb-0 p-6 pb-10 lg:p-8 rounded-t-[30px] lg:rounded-[24px] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] z-10 overflow-hidden">
+             class="modal-sheet w-full max-h-[85%] lg:max-h-[85vh] md:max-w-xl lg:max-w-4xl flex flex-col relative mx-1 p-6 lg:p-8 rounded-t-[30px] lg:rounded-[24px] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] z-10 overflow-hidden">
 
             <div class="flex justify-between items-center mb-5">
                 <button x-show="activeItem.hasAR"
@@ -423,7 +424,7 @@
     <div x-show="view === 'ar'"
          style="display: none;"
          x-transition.opacity
-         class="absolute inset-0 z-50 bg-black h-full w-full">
+         class="fixed inset-0 z-[75] bg-black h-full w-full">
 
         <div class="absolute top-6 lg:top-10 left-0 w-full px-6 flex justify-between items-center z-20">
             <button class="w-9 h-9 rounded-full bg-[#222] border border-[#333] flex items-center justify-center text-white" @click="closeFullscreen3D()">
@@ -475,7 +476,7 @@
     <div x-show="arAlert.open"
          style="display: none;"
          x-transition.opacity
-         class="absolute inset-0 z-[60] flex items-center justify-center px-6"
+         class="fixed inset-0 z-[80] flex items-center justify-center px-6"
          role="alertdialog"
          aria-modal="true"
          aria-labelledby="ar-alert-title"

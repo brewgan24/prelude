@@ -6,7 +6,7 @@
             <h3 style="font-size: 1rem; font-weight: 700; color: #e5e7eb;">
                 {{ __('admin.widgets.recent_activity') }}
             </h3>
-            <a href="#" style="font-size: 0.875rem; color: rgb(var(--primary-500)); text-decoration: none; font-weight: 500;">
+            <a href="{{ \App\Filament\Resources\ActivityLogs\ActivityLogResource::getUrl() }}" wire:navigate style="font-size: 0.875rem; color: var(--primary-500); text-decoration: none; font-weight: 500;">
                 {{ __('admin.widgets.view_all') }} &rarr;
             </a>
         </div>
@@ -36,7 +36,7 @@
                         <p style="margin: 0; font-size: 0.875rem; color: #d1d5db;">
                             <span style="font-weight: 700; color: #f3f4f6;">{{ $causer }}</span> 
                             {{ __('admin.widgets.activity_line', ['action' => $activity->action]) }} 
-                            <span style="font-weight: 700; color: #f3f4f6;">{{ $activity->model_type }}</span>
+                            <span style="font-weight: 700; color: #f3f4f6;">{{ \App\Models\ActivityLog::modelLabel($activity->model_type) }}</span>
                             <em style="color: #9ca3af; font-size: 0.8rem; margin-left: 4px;">{{ $details }}</em>
                         </p>
                     </div>

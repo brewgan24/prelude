@@ -10,6 +10,7 @@ return [
         'categories' => 'Categories',
         'menu_items' => 'Menu Items',
         'dietary_badges' => 'Dietary Badges',
+        'activity_logs' => 'Activity Log',
     ],
 
     'models' => [
@@ -19,6 +20,8 @@ return [
         'menu_items' => 'Menu Items',
         'dietary_badge' => 'Dietary Badge',
         'dietary_badges' => 'Dietary Badges',
+        'activity_log' => 'Activity',
+        'activity_logs' => 'Activity Log',
     ],
 
     'types' => [
@@ -135,6 +138,19 @@ return [
         'code' => 'Short Code',
         'code_placeholder' => 'e.g. V, VG, DF',
         'color' => 'Badge Color',
+    ],
+
+    'activity' => [
+        'time' => 'Time',
+        'user' => 'User',
+        'action' => 'Action',
+        'model' => 'Data Type',
+        'details' => 'Details',
+        'actions' => [
+            'created' => 'Created',
+            'updated' => 'Updated',
+            'deleted' => 'Deleted',
+        ],
     ],
 
     'widgets' => [

@@ -49,6 +49,19 @@ class MenuItem extends Model
 
     protected static function booted(): void
     {
+        // The item type always follows its category (the admin form never sends `type`).
+        static::saving(function (MenuItem $item) {
+            if ($item->category_id === null || ($item->exists && ! $item->isDirty(['category_id', 'type']))) {
+                return;
+            }
+
+            $type = Category::query()->whereKey($item->category_id)->value('type');
+
+            if ($type !== null) {
+                $item->type = $type;
+            }
+        });
+
         // Sub categories only apply to the MYOB category.
         static::saving(function (MenuItem $item) {
             if ($item->sub_category === null || ! $item->isDirty(['category_id', 'sub_category'])) {
@@ -291,6 +304,25 @@ class MenuItem extends Model
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * Count a customer view, at most once per item per 30 minutes per session.
+     * Quiet: a customer view is not an admin "update" (no activity log, no cache flush).
+     */
+    public function recordView(): bool
+    {
+        $sessionKey = 'menu_item_viewed_'.$this->id;
+        $lastViewed = session($sessionKey);
+
+        if ($lastViewed && now()->subMinutes(30)->lessThan($lastViewed)) {
+            return false;
+        }
+
+        $this->incrementQuietly('views');
+        session()->put($sessionKey, now()->toIso8601String());
+
+        return true;
     }
 
     // ── RELATIONS ──

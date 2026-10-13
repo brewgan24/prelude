@@ -75,12 +75,15 @@
             text-shadow: 0 1px 0 rgba(255, 240, 200, 0.35);
         }
 
+        /* Body setinggi layar yang benar-benar terlihat (dvh). Dengan 100vh, address bar HP ikut
+           terhitung sehingga muncul celah di atas/bawah container yang memperlihatkan latar. */
         body {
             background-color: var(--shell-outer);
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
+            min-height: 100dvh;
             margin: 0;
             font-family: 'Inter', sans-serif;
             -webkit-tap-highlight-color: transparent;
@@ -213,6 +216,9 @@
             touch-action: none;
         }
         @media (min-width: 1024px) { .modal-3d { height: 420px; } }
+        /* Panel detail menempel ke dasar layar; beri ruang untuk garis home iPhone. */
+        .modal-sheet { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)); }
+        @media (min-width: 1024px) { .modal-sheet { padding-bottom: 2rem; } }
         .modal-3d-hint {
             position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
             background: rgba(17,17,17,.7); color: #fff; font-size: .6rem; font-weight: 600;
@@ -396,6 +402,18 @@
             /* Di sampul (buku tertutup) ada ruang lega di kanan: tampilkan nama kategori utuh */
             .cover-wrap .tab-text { max-width: none; overflow: visible; text-overflow: clip; }
         }
+        /* Tablet & mode "Desktop site" Android (~980px): sampul tetap 1 halaman, tapi index tab
+           menampilkan nama kategori. Lebar teks mengikuti ruang kosong di kanan sampul. */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .cover-wrap .tab { padding: 5px 12px 5px 6px; }
+            .cover-wrap .tab-text {
+                display: inline; font-size: .65rem; font-weight: 700; letter-spacing: .05em;
+                text-transform: uppercase; color: var(--tab-text); white-space: nowrap;
+                max-width: clamp(40px, calc((100vw - 710px) / 2 + 14px), 170px);
+                overflow: hidden; text-overflow: ellipsis;
+            }
+            .cover-wrap .tab.tab-active .tab-text { color: var(--c-dark); }
+        }
         .tab.tab-active .tab-icon {
             background: #fff;
             color: #111;
@@ -531,6 +549,15 @@
         .mobile-container, .prelude-shell { background: transparent; }
         .binder-page, .book-left { box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
         .book .binder-page { box-shadow: inset 18px 0 30px -18px rgba(0,0,0,0.2), 0 20px 45px rgba(0,0,0,0.3); }
+        /* Mobile/tablet: bayangan besar di atas latar gelap tampak sebagai garis hitam di sekeliling buku,
+           dan will-change permanen membuat Safari/Chrome HP menggambar garis tipis di tepi sudut membulat.
+           Lembar flip sementara (bukan anak langsung .page-wrap) tidak terpengaruh. */
+        @media (max-width: 1023px) {
+            .page-wrap > .binder-page {
+                box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+                will-change: auto;
+            }
+        }
 
         /* ===== Buka / tutup buku ===== */
         .book-stage { perspective: 2200px; }
@@ -558,7 +585,9 @@
         .cover-shade {
             position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 20;
             background: #000; opacity: 0;
+            display: none; /* hanya ada selama animasi buka/tutup, supaya tidak meninggalkan garis tipis */
         }
+        .cover-wrap.book-opening .cover-shade, .cover-wrap.book-closing .cover-shade { display: block; }
         .cover-wrap.book-opening .cover-shade { animation: coverShadeIn var(--book-dur, .85s) ease-in forwards; }
         .cover-wrap.book-closing .cover-shade { animation: coverShadeOut var(--book-dur, .52s) ease-out 32ms both; }
         @keyframes coverShadeIn { 0% { opacity: 0; } 60% { opacity: .3; } 100% { opacity: .5; } }

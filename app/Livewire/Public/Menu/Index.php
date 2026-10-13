@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Public\Menu;
 
+use App\Models\MenuItem;
 use App\Support\MenuBookCache;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Renderless;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -29,6 +31,15 @@ class Index extends Component
 
         $this->currentTab = $tab;
         $this->page = 1; // Kembali ke halaman 1 setiap ganti tipe
+    }
+
+    /**
+     * Called from the item modal; renderless so the book is never re-rendered.
+     */
+    #[Renderless]
+    public function recordView(int $itemId): void
+    {
+        MenuItem::query()->where('is_active', true)->find($itemId)?->recordView();
     }
 
     #[Computed]

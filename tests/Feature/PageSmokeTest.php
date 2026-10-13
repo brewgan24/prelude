@@ -59,4 +59,5 @@ it('renders admin pages', function (string $url) {
     'badges' => '/admin/dietary-badges',
     'create badge' => '/admin/dietary-badges/create',
     'edit badge' => '/admin/dietary-badges/{badge}/edit',
+    'activity logs' => '/admin/activity-logs',
 ]);
