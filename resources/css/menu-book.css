@@ -513,7 +513,7 @@
 
         /* ===== Latar alam di luar buku ===== */
         :root {
-            --nature-img: url('/images/backgrounds/background1.jpg');
+            --nature-img: url('/images/backgrounds/background1.webp');
             --nature-overlay: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55));
         }
         /* Latar hanya digambar sekali di body. Lapisan sampul/menu dan container transparan,
